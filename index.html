@@ -235,6 +235,29 @@ function go(delta){page+=delta;paint();document.querySelector('.browse').scrollI
 document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next').onclick=()=>go(1);
 shelf.addEventListener('click',e=>{const b=e.target.closest('.heardbtn');if(!b)return;const id=b.dataset.id;heard.has(id)?heard.delete(id):heard.add(id);save();paint()});
 paint();
-</script><section style="margin:24px 0;padding:18px;border:1px solid #aaa;border-radius:12px;font:16px/1.6 Arial,sans-serif" aria-label="Private saved data transfer"><h2 style="font:24px Georgia,serif">Keep your saved data</h2><p>This public page still saves only in this browser. Download its existing saved data, then import that file into your private, sign-in-only home. Nothing is transferred automatically. Keep the downloaded file private.</p><button id="private-data-export" style="font:inherit;padding:12px;min-height:46px">Download this browser's saved data</button> <a href="https://saved-apps.vercel.app/" target="_blank" rel="noopener noreferrer">Open my private saved apps</a><p id="private-data-export-status" role="status"></p></section><script>
+</script><style>
+html body :is(.fineprint,.start .m,#resultCount,.duration,.private-note,.local-status,.muted,.ev,.evidence-content,.episode-meta,.product-number,#tally,.browse label,.textbtn,summary,.play,.heardbtn,.note,.host,.badge,.tags i,.why,.utility,.ev a,.evidence-content a){font-size:max(.875rem,14px)}
+html body .ev{display:flex;flex-wrap:wrap;align-items:center;column-gap:10px}
+html body :is(.ev a,.evidence-content a){display:inline-flex;align-items:center;min-height:44px;padding:0 2px}
+.keep .k-eyebrow{font-size:14px}
+.keep{margin:28px 16px 36px;padding:22px 20px 20px;border-radius:22px;background:var(--cream,#fbf4e6);border:1.5px dashed var(--line,#ddcaa6);box-shadow:0 10px 22px rgba(90,64,32,.10),inset 0 2px 3px rgba(255,255,255,.85);color:var(--ink,#2a211b);font:16px/1.55 'Fraunces',Georgia,serif;position:relative;max-width:560px}
+.keep .k-eyebrow{font:700 14px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--red,#c23616);margin:0 0 10px}
+.keep h2{font:900 clamp(24px,7vw,30px)/1.1 'Fraunces',Georgia,serif;margin:0 0 10px;letter-spacing:-.01em}
+.keep p{margin:0 0 16px;color:var(--ink-soft,#6b5847)}
+.keep ol{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:10px;counter-reset:k}
+.keep li{counter-increment:k;display:flex;gap:12px;align-items:center;color:var(--ink,#2a211b)}
+.keep li::before{content:counter(k);flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--paper-deep,#eaddc4);font:700 16px 'Caveat',cursive;color:var(--red-deep,#9e2a10)}
+.keep .k-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.keep button,.keep a.k-link{min-height:48px;padding:0 20px;border-radius:24px;font:700 16px/1 system-ui,sans-serif;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;transition:transform .15s ease-out}
+.keep button{border:0;background:linear-gradient(var(--red,#c23616),var(--red-deep,#9e2a10));color:#fff;box-shadow:0 6px 14px rgba(158,42,16,.28)}
+.keep a.k-link{border:1.5px solid var(--line,#ddcaa6);background:var(--paper,#f3e9d7);color:var(--ink,#2a211b)}
+.keep button:active,.keep a.k-link:active{transform:scale(.97)}
+.keep button:focus-visible,.keep a.k-link:focus-visible{outline:3px solid var(--ink,#2a211b);outline-offset:3px}
+.keep [role=status]{margin:12px 0 0;min-height:1.2em;font-size:15px}
+@media (max-width:420px){.keep{margin-left:12px;margin-right:12px;padding:20px 16px 18px}.keep button,.keep a.k-link{flex:1 1 100%;justify-content:center;white-space:nowrap;padding:0 14px}}
+@media (prefers-reduced-motion:reduce){.keep button,.keep a.k-link{transition:none}}
+@media (min-width:900px){.keep{margin:40px auto 56px}}
+</style><section class="keep" aria-label="Private saved data transfer"><p class="k-eyebrow">Your saved picks</p><h2>Keep your saved data</h2><p>This public page saves only in this browser. Nothing moves on its own. Keep the downloaded file private.</p><ol><li>Download what this browser has saved.</li><li>Import that file into your private, sign-in-only home.</li></ol><div class="k-row"><button id="private-data-export" type="button">Download saved data</button><a class="k-link" href="https://saved-apps.vercel.app/" target="_blank" rel="noopener noreferrer">Open my saved apps</a></div><p id="private-data-export-status" role="status"></p></section><script>
  document.querySelector('#private-data-export').addEventListener('click',()=>{const status=document.querySelector('#private-data-export-status');try{const raw=localStorage.getItem('shelf.listened.v1');if(raw===null){status.textContent='No saved data found for this app in this browser. Nothing was changed.';return}const file={schema:1,app:'listening',raw};const blob=new Blob([JSON.stringify(file,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='listening'+'-browser-recovery.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);status.textContent='Recovery file downloaded. Original browser data is unchanged. Import it in your private saved apps; it is not synced yet.'}catch{status.textContent='Could not read or download this browser data. Nothing was deleted or overwritten.'}});
  </script></body></html>
+
